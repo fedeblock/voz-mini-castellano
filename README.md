@@ -8,7 +8,7 @@
 
 Motor de voz sintética en castellano para el navegador. Convierte texto en audio en el propio dispositivo: no necesita servidor y el texto no sale de él.
 
-- **Pequeño.** La primera vez descarga unos 8,6 MB, contando el modelo.
+- **Pequeño.** La primera vez descarga unos 8,6 MB en total: un único modelo de 4,6 MB con las dos voces, más el motor y el conversor de texto a fonemas.
 - **Rápido.** Usa un solo hilo del procesador, sin tarjeta gráfica, y en Chrome sintetiza varias veces más rápido que en tiempo real.
 - **Sin dependencias.** Son módulos de JavaScript que se copian y se usan, sin compilar nada.
 

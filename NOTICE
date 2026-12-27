@@ -1,0 +1,18 @@
+voz-mini-castellano
+Copyright 2026 Federico Block
+
+Este repositorio incluye trabajo de otros autores:
+
+- Paradee, de Sahil Mahendrakar. https://github.com/sahilmahendrakar/paradee
+  Licencia Apache 2.0 (licencias/paradee-Apache-2.0.txt).
+  src/fonemas.js es una adaptación a JavaScript de paradee/g2p.py, reducida al castellano.
+  datos/fonemas.onnx.gz y datos/fonemas.json.gz proceden de paradee/data/, reducidos al castellano.
+
+- ptts (xn-ptts), de Gradium. https://github.com/gradium-ai/xn-ptts
+  Licencia MIT o Apache 2.0, a elegir; aquí se usa la MIT (licencias/xn-ptts-MIT.txt).
+  normalizador/src/preprocess.rs y normalizador/src/preprocess/ son su código de normalización de texto,
+  tomado del repositorio entre las versiones 0.10.0 y 0.10.1. datos/normalizar.wasm.gz es ese código compilado a WebAssembly.
+
+- ONNX Runtime Web 1.23.2, de Microsoft. https://github.com/microsoft/onnxruntime
+  Licencia MIT (licencias/onnxruntime-MIT.txt).
+  src/onnxruntime-web.mjs y datos/onnxruntime.wasm.gz, sin cambios salvo el nombre y la compresión.

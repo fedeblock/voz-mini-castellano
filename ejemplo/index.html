@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>voz-mini-castellano: ejemplo mínimo</title>
+<style>body { font: 18px/1.5 system-ui; max-width: 38em; margin: 3em auto; padding: 0 1em } textarea { width: 100%; font: inherit } button, select { font: inherit; padding: .4em .8em }</style>
+<h1>Ejemplo mínimo</h1>
+<textarea id="texto" rows="4" aria-label="Texto">¡Hola! Son las 9:30 y esta voz se genera en tu navegador. ¿Qué te parece?</textarea>
+<p><select id="voz" aria-label="Voz"><option value="alicia">Alicia<option value="borja">Borja</select>
+<button id="leer">Escuchar</button> <button id="parar">Parar</button></p>
+<p id="estado" role="status"></p>
+<script type="module">
+import { crearVoz, FRECUENCIA, MODELO } from '../src/index.js';
+const $ = id => document.getElementById(id);
+// ?modelo=ruta.onnx usa una copia propia del modelo en lugar de la de Hugging Face
+const modelo = new URLSearchParams(location.search).get('modelo') ?? MODELO;
+let motor, ctx, fuentes = [], turno = 0;
+
+function parar() { turno++; fuentes.forEach(f => f.stop()); fuentes = []; }
+
+$('parar').onclick = parar;
+$('leer').onclick = async () => {
+  parar(); const mio = turno;
+  ctx ??= new AudioContext(); ctx.resume();
+  try {
+    motor ??= crearVoz({ modelo, alAvanzar: a => { $('estado').textContent = `Descargando: ${(a.bytes / 1e6).toFixed(1)} MB`; } });
+    const m = await motor; if (mio !== turno) return;
+    $('estado').textContent = 'Generando la voz…';
+    let cuando = 0;
+    for await (const { audio } of m.leer($('texto').value, { voz: $('voz').value })) {
+      if (mio !== turno) return;
+      const b = ctx.createBuffer(1, audio.length, FRECUENCIA), f = ctx.createBufferSource();
+      b.copyToChannel(audio, 0); f.buffer = b; f.connect(ctx.destination);
+      cuando = Math.max(cuando, ctx.currentTime + .05); f.start(cuando); cuando += b.duration; fuentes.push(f);   // una frase detrás de otra
+    }
+    $('estado').textContent = 'Listo.';
+  } catch (e) { motor = undefined; $('estado').textContent = e.message; }
+};
+</script>
+</html>

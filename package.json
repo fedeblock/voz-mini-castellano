@@ -1,0 +1,12 @@
+{
+  "name": "voz-mini-castellano",
+  "version": "1.0.0",
+  "description": "Voz sintética en castellano dentro del navegador, sin servidor",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "datos", "licencias", "NOTICE"],
+  "scripts": { "ejemplo": "python3 -m http.server 8000" },
+  "repository": "github:fedeblock/voz-mini-castellano",
+  "author": "Federico Block",
+  "license": "Apache-2.0"
+}

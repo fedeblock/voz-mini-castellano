@@ -1,0 +1,3 @@
+normalizador/target/
+node_modules/
+*.onnx

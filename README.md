@@ -1,10 +1,10 @@
 # voz-mini-castellano
 
-[![Demo](https://img.shields.io/badge/demo-pru%C3%A9balo-e2231a)](https://fedeblock.github.io/voz-en-castellano/)
-[![Modelo en Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20modelo-4%2C6%20MB-ffd21e)](https://huggingface.co/FedeBlock/voz-mini-castellano)
-[![Licencia del código: Apache 2.0](https://img.shields.io/badge/c%C3%B3digo-Apache%202.0-111111)](LICENSE)
-[![Licencia del modelo: CC BY-NC 4.0](https://img.shields.io/badge/modelo-CC%20BY--NC%204.0-767676)](https://creativecommons.org/licenses/by-nc/4.0/deed.es)
-[![Dependencias: ninguna](https://img.shields.io/badge/dependencias-ninguna-111111)](package.json)
+[![Demo](insignias/demo.svg)](https://fedeblock.github.io/voz-en-castellano/)
+[![Modelo en Hugging Face](insignias/modelo.svg)](https://huggingface.co/FedeBlock/voz-mini-castellano)
+[![Licencia del código: Apache 2.0](insignias/licencia-codigo.svg)](LICENSE)
+[![Licencia del modelo: CC BY-NC 4.0](insignias/licencia-modelo.svg)](https://creativecommons.org/licenses/by-nc/4.0/deed.es)
+[![Dependencias: ninguna](insignias/dependencias.svg)](package.json)
 
 Motor de voz sintética en castellano para el navegador. Convierte texto en audio en el propio dispositivo: no necesita servidor y el texto no sale de él.
 
